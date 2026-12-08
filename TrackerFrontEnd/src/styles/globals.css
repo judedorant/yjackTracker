@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", Arial, sans-serif;
+  --color-brand: #285f4d;
+  --color-brand-dark: #1d4d3d;
+  --color-surface: #fbfcfa;
+  --color-ink: #213c39;
+}
+
+@layer base {
+  :root {
+    @apply font-sans text-ink bg-surface antialiased;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    color-scheme: light;
+  }
+  body { @apply m-0 min-w-[320px]; }
+  button { @apply cursor-pointer touch-manipulation; }
+  button, a, input { -webkit-tap-highlight-color: transparent; }
+  button:focus-visible, a:focus-visible { @apply outline-3 outline-offset-4 outline-[#46a799]; }
+  ::selection { @apply bg-[#bfe5d8] text-[#123f36]; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+}

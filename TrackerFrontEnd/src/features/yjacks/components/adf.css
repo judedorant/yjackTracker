@@ -1,0 +1,42 @@
+.adf-copy {
+  border: 1px solid #555;
+  padding: 16px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.adf-copy + .adf-copy { margin-top: 10px; }
+
+.adf-signatures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.adf-signatures strong {
+  display: block;
+  margin-top: 28px;
+  text-align: center;
+  border-bottom: 1px solid;
+}
+
+.adf-signatures span { display: block; text-align: center; }
+
+@media print {
+  body:has(.adf-dialog[open]) > :not(.adf-dialog),
+  .adf-dialog .adf-controls { display: none !important; }
+
+  .adf-dialog[open] {
+    position: static;
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    color: #000;
+  }
+
+  .adf-dialog::backdrop { background: transparent; }
+  .adf-copy { break-inside: avoid; }
+}
